@@ -6,6 +6,7 @@ const App = {
 
   init() {
     this.currentUnit = Storage.getUnit();
+    this.initTheme();
     this.bindGlobalEvents();
     if (Storage.hasData()) {
       const babies = Storage.getAllBabies();
@@ -29,6 +30,8 @@ const App = {
         this.showCharts();
       }
     });
+    // Theme toggle
+    document.getElementById('themeToggleBtn')?.addEventListener('click', () => this.toggleTheme());
   },
 
   // --- Navigation ---
@@ -182,6 +185,11 @@ const App = {
     document.getElementById('addMeasurementBtn').onclick = () => this.showMeasurementModal();
     document.getElementById('viewChartsBtn').onclick = () => this.showCharts();
     document.getElementById('viewHistoryBtn').onclick = () => this.showHistory();
+    document.getElementById('viewFeedingBtn').onclick = () => this.showFeedingLog();
+    document.getElementById('viewDiaperBtn').onclick = () => this.showDiaperLog();
+    document.getElementById('viewMilestonesBtn').onclick = () => this.showMilestones();
+    document.getElementById('viewVaccinesBtn').onclick = () => this.showVaccinations();
+    document.getElementById('exportPdfBtn').onclick = () => this.exportPDF();
 
     // Set unit toggle
     const toggle = document.getElementById('unitToggle');
@@ -362,6 +370,8 @@ const App = {
     setTimeout(() => {
       Charts.createGrowthChart('weightChart', 'weight', baby.sex, weightData, this.currentUnit);
       Charts.createGrowthChart('lengthChart', 'length', baby.sex, lengthData, this.currentUnit);
+      Charts.createVelocityChart('weightVelocityChart', 'weight', measurements, baby.dob, this.currentUnit);
+      Charts.createVelocityChart('lengthVelocityChart', 'length', measurements, baby.dob, this.currentUnit);
     }, 100);
 
     document.getElementById('chartsBackBtn').onclick = () => {
